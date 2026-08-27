@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reports App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+  </head>
+<body>
+
+    <div class="container">
+        <!-- Title -->
+        <h2 class="mb-4">Report Application</h2>
+
+        <!-- Form Layout -->
+    <form action="#" th:action="@{/search}" th:object="${search}" method="post">
+    
+    <div class="row g-3 align-items-center">
+        
+        <!-- 1. Plan Name -->
+        <div class="col-md-4">
+            <label>Plan Name:</label>
+            <select th:field="*{planName}" class="form-select">
+                <option value="">- Select -</option>
+                <option th:each="pName : ${planNames}" th:value="${pName}" th:text="${pName}"></option>
+            </select>
+        </div>
+
+        <!-- 2. Plan Status -->
+        <div class="col-md-4">
+            <label>Plan Status:</label>
+            <select th:field="*{planStatus}" class="form-select">
+                <option value="">- Select -</option>
+                <option th:each="pStatus : ${planStatuses}" th:value="${pStatus}" th:text="${pStatus}"></option>
+            </select>
+        </div>
+
+        <!-- 3. Gender -->
+        <div class="col-md-4">
+            <label>Gender:</label>
+            <select th:field="*{gender}" class="form-select">
+                <option value="">- Select -</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- 4. Start Date (यह अब ऊपर आ जाएगा) -->
+        <div class="col-md-4 mt-3">
+            <label for="startDate" class="form-label">Start Date</label>
+            <input type="date" class="form-control" th:field="*{startDate}">
+        </div>
+
+         <div class="col-md-4 mt-3">
+            <label for="endtDate" class="form-label">End Date</label>
+            <input type="date" class="form-control" th:field="*{endDate}">
+        </div>
+
+        <!-- 5. Search Button -->
+        <div class="col-md-4 mt-5">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a th:href="@{/}" class="btn btn-secondary ms-2">Reset</a>
+        </div>
+
+    </div>
+    <hr/>
+
+    <table class="table table-hover" style="margin-top: 20px;">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Holder Name</th>
+            <th>Plan Name</th>
+            <th>Plan Status</th>
+            <th>Gender</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Benifit Amt</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Agar data available hai toh loop chalega -->
+        <tr th:each="plan, iterStat : ${plans}">
+            <td th:text="${iterStat.count}"></td>
+            <td th:text="${plan.citizenName}"></td>
+            <td th:text="${plan.planName}"></td>
+            <td th:text="${plan.planStatus}"></td>
+            <td th:text="${plan.gender}"></td>
+            <td th:text="${plan.planStartDate}"></td>
+            <td th:text="${plan.planEndDate}"></td>
+            <td th:text="${plan.benefitAmt}"></td>
+        </tr>
+        <!-- Agar data nahi hai -->
+        <tr th:if="${plans == null or plans.empty}">
+            <td colspan="8" class="text-center">No records found</td>
+        </tr>
+    </tbody>
+</table>
+
+    <hr/>
+
+    Export: <a href="excel">Download Excel</a> 
+                <i class="fa-solid fa-file-excel" style="font-size: 24px; color: green; margin-right: 15px;"></i>
+            
+            <a href="pdf">Download Pdf</a>
+                <i class="fa-solid fa-file-pdf" style="font-size: 24px; color: red; margin-right: 15px;"></i>
+
+    </form>
+    </div>
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+crossorigin="anonymous"></script>
+</body>
+</html>
